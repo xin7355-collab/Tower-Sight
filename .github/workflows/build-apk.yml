@@ -26,6 +26,10 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          # 專案沒有 gradle wrapper，明確指定版本，避免 runner 映像更新到
+          # Gradle 9（AGP 8.5.2 不支援）時建置突然失敗
+          gradle-version: '8.14.3'
 
       - name: Build release APK
         working-directory: android
